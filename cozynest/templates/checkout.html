@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Checkout - CozyNest{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+<p class="muted">{{ items|length }} item(s) &middot; Total {{ total|inr }}</p>
+<form method="post" class="form">
+  <label>Full name <input name="name" required></label>
+  <label>Email <input name="email" type="email" required></label>
+  <label>Delivery address <textarea name="address" rows="3" required></textarea></label>
+  <button class="btn" type="submit">Place order (Cash on Delivery)</button>
+</form>
+{% endblock %}

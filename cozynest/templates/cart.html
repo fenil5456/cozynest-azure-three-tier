@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Your Cart - CozyNest{% endblock %}
+{% block content %}
+<h1>Your cart</h1>
+{% if items %}
+<table class="table">
+  <tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr>
+  {% for it in items %}
+  <tr>
+    <td>{{ it.name }}</td><td>{{ it.price|inr }}</td><td>{{ it.qty }}</td><td>{{ it.subtotal|inr }}</td>
+    <td>
+      <form method="post" action="{{ url_for('cart_remove', product_id=it.id) }}">
+        <button class="link-btn" type="submit">Remove</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+  <tr class="total"><td colspan="3">Total</td><td colspan="2">{{ total|inr }}</td></tr>
+</table>
+<a class="btn" href="{{ url_for('checkout') }}">Proceed to checkout</a>
+{% else %}
+<p>Your cart is empty. <a href="{{ url_for('home') }}">Start shopping</a></p>
+{% endif %}
+{% endblock %}

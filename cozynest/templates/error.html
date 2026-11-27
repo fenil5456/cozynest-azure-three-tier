@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="success">
+  <h1>Oops!</h1>
+  <p>{{ message }}</p>
+  <a class="btn" href="{{ url_for('home') }}">Back to shop</a>
+</section>
+{% endblock %}

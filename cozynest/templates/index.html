@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Make your space feel like home</h1>
+  <p>Wall art, lighting, cushions, vases and rugs - curated for cozy living.</p>
+</section>
+<div class="chips">
+  <a class="chip {{ 'active' if not active }}" href="{{ url_for('home') }}">All</a>
+  {% for c in categories %}
+    <a class="chip {{ 'active' if active == c }}" href="{{ url_for('home', category=c) }}">{{ c }}</a>
+  {% endfor %}
+</div>
+<div class="grid">
+  {% for p in products %}
+  <article class="card">
+    <a href="{{ url_for('product_detail', product_id=p.ProductId) }}">
+      <img src="{{ url_for('product_image', filename=p.ImageFile) }}" alt="{{ p.Name }}" loading="lazy">
+    </a>
+    <div class="card-body">
+      <span class="tag">{{ p.Category }}</span>
+      <h3>{{ p.Name }}</h3>
+      <p class="price">{{ p.Price|inr }}</p>
+      <form method="post" action="{{ url_for('cart_add', product_id=p.ProductId) }}">
+        <button class="btn" type="submit">Add to cart</button>
+      </form>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

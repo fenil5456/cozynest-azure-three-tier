@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ p.Name }} - CozyNest{% endblock %}
+{% block content %}
+<div class="detail">
+  <img src="{{ url_for('product_image', filename=p.ImageFile) }}" alt="{{ p.Name }}">
+  <div>
+    <span class="tag">{{ p.Category }}</span>
+    <h1>{{ p.Name }}</h1>
+    <p class="price big">{{ p.Price|inr }}</p>
+    <p>{{ p.Description }}</p>
+    <p class="muted">{{ p.Stock }} in stock</p>
+    <form method="post" action="{{ url_for('cart_add', product_id=p.ProductId) }}">
+      <button class="btn" type="submit">Add to cart</button>
+    </form>
+    <p><a href="{{ url_for('home') }}">&larr; Continue shopping</a></p>
+  </div>
+</div>
+{% endblock %}

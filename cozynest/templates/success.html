@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Order placed - CozyNest{% endblock %}
+{% block content %}
+<section class="success">
+  <h1>Thank you! Your order is confirmed.</h1>
+  <p>Order reference: <strong>{{ order.ref }}</strong></p>
+  <p>Order total: <strong>{{ order.total|inr }}</strong></p>
+  <p class="muted">Processed by backend server: <code>{{ order.processed_by }}</code></p>
+  <a class="btn" href="{{ url_for('home') }}">Continue shopping</a>
+</section>
+{% endblock %}
