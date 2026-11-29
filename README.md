@@ -21,7 +21,7 @@ Separate customer traffic, order processing and persistent data. Apply governanc
 
 ## Architecture diagram
 
-![CozyNest three-tier Azure architecture](./cozynest-architecture.png)
+![CozyNest three-tier Azure architecture](./images/01-architecturediagram.jpeg)
 
 Public HTTPS traffic reaches App Service. Its outbound VNet integration connects checkout to the internal load balancer at `10.0.2.10:80`, which forwards traffic to the order API on port `5000`. The storefront uses SQL for records, Blob Storage for product images and Key Vault for secrets.
 
